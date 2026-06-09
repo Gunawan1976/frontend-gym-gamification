@@ -1,0 +1,50 @@
+.rpg-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.rpg-input-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+.rpg-input {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 8px 12px;
+  background-color: var(--surface-container-lowest);
+  border: 2px solid var(--on-surface);
+  border-radius: 0px;
+  color: var(--on-surface);
+  outline: none;
+  box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+/* Custom focus state */
+.rpg-input:focus {
+  border: 4px solid var(--primary);
+  /* Adjust padding so content doesn't shift when border size changes */
+  padding: 6px 10px;
+}
+
+.rpg-input-error {
+  border-color: var(--error);
+}
+
+.rpg-input-error:focus {
+  border-color: var(--error);
+}
+
+.rpg-input-error-msg {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--error);
+  text-transform: uppercase;
+}

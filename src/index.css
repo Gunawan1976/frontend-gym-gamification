@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* --- DESIGN SYSTEM SYSTEM TOKENS --- */
+:root {
+  --primary: #bc0100;
+  --primary-container: #eb0000;
+  --secondary: #924c00;
+  --secondary-container: #f88400;
+  --tertiary: #5b5c5c;
+  --tertiary-container: #737575;
+  --background: #fbf9f8;
+  --surface: #fbf9f8;
+  --surface-dim: #dcd9d9;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3f2;
+  --surface-container: #f0eded;
+  --surface-container-high: #eae7e7;
+  --surface-container-highest: #e4e2e1;
+  --on-background: #1b1c1c;
+  --on-surface: #1b1c1c;
+  --on-surface-variant: #603e39;
+  --outline: #956d67;
+  --outline-variant: #ebbbb4;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  --on-error-container: #93000a;
+
+  /* Font Families */
+  --font-mono: 'Space Mono', monospace;
+
+  /* Grid & Spacing */
+  --unit: 4px;
+  --gutter: 16px;
+  --margin-desktop: 32px;
+  --margin-mobile: 16px;
+}
+
+/* --- RESET & GLOBAL SETTINGS --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--background);
+  color: var(--on-background);
+  image-rendering: pixelated;
+  overflow-x: hidden;
+}
+
+/* --- CRT & VISUAL FILTER EFFECTS --- */
+.crt-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background);
+}
+
+/* Scanline effect */
+.crt-screen::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 3px 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.crt-screen.scanlines-active::before {
+  opacity: 1;
+}
+
+/* Screen bulge curvature */
+.crt-screen.curve-active {
+  animation: crtBulge 0.15s ease-out;
+}
+
+@keyframes crtBulge {
+  0% { transform: scale(1.03) skewX(2deg); filter: brightness(1.5); }
+  50% { transform: scale(0.98) skewX(-1deg); filter: brightness(0.8); }
+  100% { transform: scale(1) skewX(0); filter: brightness(1); }
+}
+
+/* Vintage flickers */
+.crt-screen.scanlines-active::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: rgba(18, 16, 16, 0.05);
+  opacity: 0;
+  z-index: 9998;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.27; }
+  50% { opacity: 0.35; }
+  100% { opacity: 0.29; }
+}
+
+/* Screen shake on workouts logged / level up */
+@keyframes screenShake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(0px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(2px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(2px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake-animation {
+  animation: screenShake 0.4s ease-out;
+}
+
+/* --- SELECTION UTILITIES --- */
+::selection {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Custom Scrollbar for RPG Menu Theme */
+::-webkit-scrollbar {
+  width: calc(var(--unit) * 3);
+  height: calc(var(--unit) * 3);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container);
+  border: calc(var(--unit) / 2) solid var(--on-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tertiary-container);
+  border: calc(var(--unit) / 2) solid var(--on-surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
